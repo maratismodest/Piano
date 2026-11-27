@@ -26,6 +26,7 @@ Every note is recorded from a real Kawai upright piano, so it sounds like an ins
 
 FEATURES
 • Real piano sound — sampled from an acoustic upright piano
+• Touch-sensitive keys — play soft or loud depending on where you touch
 • Multi-touch — play chords with as many fingers as you like
 • Glissando — slide a finger across the keys to play them in turn
 • Zoom — show anywhere from one to two octaves, so keys are as wide as you need
@@ -35,6 +36,13 @@ FEATURES
 
 NO DISTRACTIONS
 No ads, no accounts, no in-app purchases, no tracking. Open the app and play.
+
+## What's New in This Version (max 4000)
+
+Version 1.0.3
+
+• Touch-sensitive keys — play softly near the top of a key and louder near its bottom edge, just like on a real piano.
+• Minor performance improvements.
 
 ## Keywords (max 100, comma-separated, no spaces needed)
 
