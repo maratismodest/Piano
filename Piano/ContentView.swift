@@ -81,6 +81,9 @@ struct ContentView: View {
     private let blackWidthRatio: CGFloat = 0.6
     private let blackHeightRatio: CGFloat = 0.6
 
+    /// MIDI velocity range for a touch: softest at the top of a key, loudest at its bottom edge.
+    private let velocityRange = 40...127
+
     /// Notes currently sounding; several fingers may hold the same note.
     private var pressed: Set<Int> { Set(touchNotes.values) }
 
@@ -228,13 +231,24 @@ struct ContentView: View {
 
     /// Moves a finger to `note` (or off the keyboard when `nil`), so sliding across keys
     /// plays each one in turn. A note only stops once no finger is holding it.
-    private func updateTouch(_ id: SpatialEventCollection.Event.ID, to note: Int?) {
+    /// `velocity` is used only when the finger starts a new note.
+    private func updateTouch(_ id: SpatialEventCollection.Event.ID, to note: Int?, velocity: Int) {
         let oldNote = touchNotes[id]
         guard oldNote != note else { return }
         let wasHeld = note.map { pressed.contains($0) } ?? false
         touchNotes[id] = note
         if let oldNote, !pressed.contains(oldNote) { synth.noteOff(oldNote) }
-        if let note, !wasHeld { synth.noteOn(note) }
+        if let note, !wasHeld { synth.noteOn(note, velocity: velocity) }
+    }
+
+    /// How hard a key is played, from how far down the key the finger lands:
+    /// near the player's edge is loud, near the far end is soft, as on a real keyboard.
+    private func velocity(at point: CGPoint, on note: Int, in size: CGSize) -> Int {
+        let isBlack = keys.first { $0.note == note }?.isBlack ?? false
+        let keyHeight = isBlack ? size.height * blackHeightRatio : size.height
+        let fraction = min(max(point.y / keyHeight, 0), 1)
+        let span = Double(velocityRange.upperBound - velocityRange.lowerBound)
+        return velocityRange.lowerBound + Int((fraction * span).rounded())
     }
 
     /// The key at `point` in the keyboard's local coordinates; black keys sit on top of white ones.
@@ -289,7 +303,9 @@ struct ContentView: View {
                     .onChanged { events in
                         for event in events {
                             let isActive = event.phase == .active
-                            updateTouch(event.id, to: isActive ? note(at: event.location, in: geo.size) : nil)
+                            let note = isActive ? note(at: event.location, in: geo.size) : nil
+                            let velocity = note.map { velocity(at: event.location, on: $0, in: geo.size) } ?? 0
+                            updateTouch(event.id, to: note, velocity: velocity)
                         }
                     }
                     .onEnded { _ in releaseAll() }

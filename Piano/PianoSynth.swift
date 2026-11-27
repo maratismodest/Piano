@@ -11,11 +11,12 @@ nonisolated final class VoiceBank: @unchecked Sendable {
     private var gate = [Bool](repeating: false, count: 128)
     private var active = [Bool](repeating: false, count: 128)
 
-    func noteOn(_ note: Int) {
+    /// `velocity` is 1...127, as in MIDI; it sets the note's starting loudness.
+    func noteOn(_ note: Int, velocity: Int) {
         guard (0..<128).contains(note) else { return }
         os_unfair_lock_lock(&lock)
         phase[note] = 0
-        level[note] = 1
+        level[note] = Double(velocity) / 127
         gate[note] = true
         active[note] = true
         os_unfair_lock_unlock(&lock)
@@ -35,6 +36,11 @@ nonisolated final class VoiceBank: @unchecked Sendable {
         // Per-sample multipliers: slow decay while held (like a struck string), faster on release.
         let sustainDecay = pow(0.001, 1 / (sampleRate * 3.0))
         let releaseDecay = pow(0.001, 1 / (sampleRate * 0.25))
+        // Phase advance per sample for every MIDI note, computed once so the render loop
+        // doesn't call `pow` for each note on each sample.
+        let phaseSteps = (0..<128).map { note in
+            twoPi * 440.0 * pow(2.0, Double(note - 69) / 12.0) / sampleRate
+        }
 
         return AVAudioSourceNode { [self] _, _, frameCount, audioBufferList -> OSStatus in
             let buffers = UnsafeMutableAudioBufferListPointer(audioBufferList)
@@ -47,8 +53,7 @@ nonisolated final class VoiceBank: @unchecked Sendable {
                     let tone = sin(p) + 0.5 * sin(2 * p) + 0.25 * sin(3 * p) + 0.1 * sin(4 * p)
                     sample += tone * level[note]
 
-                    let freq = 440.0 * pow(2.0, Double(note - 69) / 12.0)
-                    phase[note] = (p + twoPi * freq / sampleRate).truncatingRemainder(dividingBy: twoPi)
+                    phase[note] = (p + phaseSteps[note]).truncatingRemainder(dividingBy: twoPi)
                     level[note] *= gate[note] ? sustainDecay : releaseDecay
                     if level[note] < 0.0001 { active[note] = false }
                 }
@@ -105,12 +110,14 @@ final class PianoSynth {
         }
     }
 
-    func noteOn(_ note: Int) {
+    /// Starts `note` with a MIDI `velocity` (1...127); higher is louder.
+    func noteOn(_ note: Int, velocity: Int = 100) {
         guard (0..<128).contains(note) else { return }
+        let velocity = min(max(velocity, 1), 127)
         if usesSampler {
-            sampler.startNote(UInt8(note), withVelocity: 100, onChannel: 0)
+            sampler.startNote(UInt8(note), withVelocity: UInt8(velocity), onChannel: 0)
         } else {
-            voices.noteOn(note)
+            voices.noteOn(note, velocity: velocity)
         }
     }
 
