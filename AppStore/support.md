@@ -11,6 +11,7 @@ I usually reply within a few days.
 ## How to play
 
 - **Play:** tap the keys. Use several fingers for chords.
+- **Dynamics:** touch near the top of a key to play softly, near the bottom to play loudly.
 - **Glissando:** slide a finger across the keys to play them one after another.
 - **Zoom (magnifier):** **+** makes the keys bigger (fewer keys on screen), **−** shows more keys — from one to two octaves.
 - **Shift (↔):** **−** / **+** moves the keyboard one white key left or right, from C1 to C8.
