@@ -78,10 +78,16 @@ or third-party SDKs.
 
 Required sizes (the app supports iPhone and iPad):
 
-| Device | Size (landscape) | File |
+Upload in this order. PNG without alpha, as App Store Connect requires.
+
+| Device | Size (landscape) | Files |
 |---|---|---|
-| iPhone 6.9" | 2868 × 1320 | `Screenshots/iPhone-6.9-landscape-1.png` |
-| iPad 13" | 2752 × 2064 | `Screenshots/iPad-13-landscape-1.png` |
+| iPhone 6.9" | 2736 × 1260 | `Screenshots/iPhone-6.9-landscape-1.png` … `-3.png` |
+| iPad 13" | 2752 × 2064 | `Screenshots/iPad-13-landscape-1.png` … `-3.png` |
+
+1. Piano, a C major chord held.
+2. The instrument menu: piano, electric piano, organ.
+3. Zoomed-in keys with the metronome on, a D major chord held.
 
 ## App Previews
 
