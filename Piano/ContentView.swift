@@ -56,7 +56,10 @@ struct PianoKey: Identifiable {
 }
 
 struct ContentView: View {
-    @State private var synth = PianoSynth()
+    /// Starts with the saved instrument so launch loads only one SoundFont.
+    @State private var synth = PianoSynth(
+        instrument: UserDefaults.standard.string(forKey: instrumentKey).flatMap(Instrument.init) ?? .piano
+    )
     /// The note under each finger currently on the keyboard.
     @State private var touchNotes: [SpatialEventCollection.Event.ID: Int] = [:]
     /// Default keyboard position (35 = C4), zoom and metronome settings, restored by the reset button.
@@ -73,6 +76,9 @@ struct ContentView: View {
     @AppStorage("metronomeTempo") private var metronomeTempo = defaultMetronomeTempo
     @AppStorage("metronomeBeatsPerBar") private var metronomeBeatsPerBar = defaultMetronomeBeatsPerBar
     @State private var isMetronomeOn = false
+    /// The sampled instrument the keyboard plays. Persisted between launches.
+    @AppStorage(instrumentKey) private var instrument = Instrument.piano
+    private static let instrumentKey = "instrument"
 
     /// Maximum keyboard height as a fraction of its width in portrait orientation.
     private let maxPortraitKeyboardRatio: CGFloat = 0.6
@@ -105,6 +111,10 @@ struct ContentView: View {
                 Text("🎹 Piano")
                     .font(.largeTitle.bold())
                 Spacer()
+                if FeatureFlags.useSampledPiano {
+                    instrumentMenu
+                        .padding(.trailing, 20)
+                }
                 metronomeMenu
                 Text("\(metronomeTempo)")
                     .monospacedDigit()
@@ -166,6 +176,10 @@ struct ContentView: View {
         .background(Color(white: 0.12))
         .foregroundStyle(.white)
         .onChange(of: startWhite) { releaseAll() }
+        .onChange(of: instrument) {
+            releaseAll()
+            synth.setInstrument(instrument)
+        }
         .onChange(of: visibleWhiteKeys) {
             releaseAll()
             // Keep the keyboard within range after zooming out.
@@ -189,6 +203,22 @@ struct ContentView: View {
         isMetronomeOn = false
         metronomeTempo = Self.defaultMetronomeTempo
         metronomeBeatsPerBar = Self.defaultMetronomeBeatsPerBar
+    }
+
+    /// Chooses the instrument. Shown as an icon only to keep the header compact.
+    private var instrumentMenu: some View {
+        Menu {
+            Picker("Instrument", selection: $instrument) {
+                ForEach(Instrument.allCases) { instrument in
+                    Text(instrument.name)
+                }
+            }
+            .pickerStyle(.inline)
+        } label: {
+            Label("Instrument", systemImage: "pianokeys")
+                .labelStyle(.iconOnly)
+        }
+        .accessibilityValue(instrument.name)
     }
 
     /// Tap starts or stops the metronome; long press opens the time signature setting.

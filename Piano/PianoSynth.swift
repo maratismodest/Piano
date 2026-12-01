@@ -68,18 +68,47 @@ nonisolated final class VoiceBank: @unchecked Sendable {
     }
 }
 
+/// A sampled instrument, each backed by its own bundled SoundFont.
+enum Instrument: String, CaseIterable, Identifiable {
+    case piano
+    case electricPiano
+    case organ
+
+    var id: Self { self }
+
+    var name: String {
+        switch self {
+        case .piano: "Piano"
+        case .electricPiano: "Electric Piano"
+        case .organ: "Organ"
+        }
+    }
+
+    /// Name of the bundled `.sf2` file. All samples are from FreePats (CC0).
+    fileprivate var soundFontName: String {
+        switch self {
+        case .piano: "UprightPianoKW"
+        case .electricPiano: "FMPiano2"
+        case .organ: "DrawbarOrgan"
+        }
+    }
+}
+
 /// Owns the audio engine and exposes simple note on/off controls.
-/// Plays real piano samples from the bundled SoundFont, falling back to the built-in
+/// Plays real instrument samples from the bundled SoundFonts, falling back to the built-in
 /// synthesizer if the samples are disabled or fail to load.
 final class PianoSynth {
     private let engine = AVAudioEngine()
     private let sampler = AVAudioUnitSampler()
     private let voices = VoiceBank()
     private var usesSampler = false
+    /// The instrument the sampler currently has loaded.
+    private(set) var instrument: Instrument
     /// Shares the piano's engine so clicks and notes stay in sync.
     let metronome = Metronome()
 
-    init() {
+    init(instrument: Instrument = .piano) {
+        self.instrument = instrument
         #if os(iOS)
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
         try? AVAudioSession.sharedInstance().setActive(true)
@@ -89,16 +118,11 @@ final class PianoSynth {
         attachMetronome()
 
         do {
-            if FeatureFlags.useSampledPiano, let url = Bundle.main.url(forResource: "UprightPianoKW", withExtension: "sf2") {
+            if FeatureFlags.useSampledPiano {
                 engine.attach(sampler)
                 try connect(sampler, format: nil)
                 try engine.start()
-                try sampler.loadSoundBankInstrument(
-                    at: url,
-                    program: 0,
-                    bankMSB: UInt8(kAUSampler_DefaultMelodicBankMSB),
-                    bankLSB: UInt8(kAUSampler_DefaultBankLSB)
-                )
+                try loadSoundFont(for: instrument)
                 usesSampler = true
             } else {
                 try startSynth()
@@ -128,6 +152,31 @@ final class PianoSynth {
         } else {
             voices.noteOff(note)
         }
+    }
+
+    /// Switches the sampler to `instrument`. Notes still sounding are cut off.
+    /// Does nothing when the built-in synthesizer is playing instead of samples.
+    func setInstrument(_ instrument: Instrument) {
+        guard usesSampler, instrument != self.instrument else { return }
+        do {
+            try loadSoundFont(for: instrument)
+            self.instrument = instrument
+        } catch {
+            print("Could not load \(instrument.name), keeping \(self.instrument.name): \(error)")
+        }
+    }
+
+    private func loadSoundFont(for instrument: Instrument) throws {
+        guard let url = Bundle.main.url(forResource: instrument.soundFontName, withExtension: "sf2") else {
+            throw CocoaError(.fileNoSuchFile)
+        }
+        // Each bundled SoundFont holds a single preset at program 0.
+        try sampler.loadSoundBankInstrument(
+            at: url,
+            program: 0,
+            bankMSB: UInt8(kAUSampler_DefaultMelodicBankMSB),
+            bankLSB: UInt8(kAUSampler_DefaultBankLSB)
+        )
     }
 
     /// Sets up and starts the built-in synthesizer.

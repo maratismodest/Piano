@@ -22,17 +22,18 @@ A clean, ad-free piano with the sound of a real upright. Play chords, slide acro
 
 Piano is a simple, beautiful keyboard for your iPhone and iPad.
 
-Every note is recorded from a real Kawai upright piano, so it sounds like an instrument, not a ringtone.
+Every note is recorded from a real Kawai upright piano, so it sounds like an instrument, not a ringtone. When you want a different color, switch to a classic 80s electric piano or a drawbar organ.
 
 FEATURES
 • Real piano sound — sampled from an acoustic upright piano
+• Three instruments — upright piano, electric piano and organ
 • Touch-sensitive keys — play soft or loud depending on where you touch
 • Multi-touch — play chords with as many fingers as you like
 • Glissando — slide a finger across the keys to play them in turn
 • Zoom — show anywhere from one to two octaves, so keys are as wide as you need
 • Shift — move the keyboard one white key at a time, from C1 all the way to C8
 • Metronome — 40 to 208 BPM in 2/4, 3/4 or 4/4, with an accented first beat
-• Remembers your zoom, position and tempo between launches
+• Remembers your instrument, zoom, position and tempo between launches
 • Works offline
 
 NO DISTRACTIONS
@@ -40,14 +41,15 @@ No ads, no accounts, no in-app purchases, no tracking. Open the app and play.
 
 ## What's New in This Version (max 4000)
 
-Version 1.0.3
+Version 1.1.0
 
+• New instruments — besides the upright piano, play a classic 80s electric piano or a drawbar organ. Tap the keys icon at the top to switch.
 • Touch-sensitive keys — play softly near the top of a key and louder near its bottom edge, just like on a real piano.
 • Minor performance improvements.
 
 ## Keywords (max 100, comma-separated, no spaces needed)
 
-piano,keyboard,keys,music,instrument,play,chords,practice,upright,sound,melody,notes,simple
+piano,keyboard,keys,music,instrument,play,chords,practice,upright,sound,melody,notes,simple,organ
 
 ## Category
 
@@ -83,5 +85,8 @@ Required sizes (the app supports iPhone and iPad):
 
 ## Credits (not required)
 
-Piano samples: "Upright Piano KW" by FreePats (freepats.zenvoid.org),
-CC0 1.0 public domain dedication — attribution is not required.
+Instrument samples by FreePats (freepats.zenvoid.org), all under the
+CC0 1.0 public domain dedication — attribution is not required:
+- Piano: "Upright Piano KW"
+- Electric piano: "FM Synthesized Piano #2"
+- Organ: "Drawbar Organ Emulation"

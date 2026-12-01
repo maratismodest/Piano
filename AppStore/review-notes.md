@@ -16,10 +16,11 @@ Piano is a simple, ad-free piano keyboard for iPhone and iPad. It is for anyone 
 3. HOW TO USE THE MAIN FEATURES
 No setup, login, or sample files are required. Turn up the volume and launch the app.
 - Play: tap any key. Use several fingers to play chords.
+- Instrument: tap the piano keys icon at the top to switch between piano, electric piano and organ.
 - Glissando: slide a finger across the keys to play them one after another.
 - Zoom: use the stepper next to the magnifying glass icon. "+" shows fewer, wider keys (down to one octave), "−" shows more keys (up to two octaves).
 - Shift: use the stepper next to the left-right arrow icon to move the keyboard one white key at a time, from C1 up to C8.
-- The zoom level and keyboard position are remembered between launches.
+- The instrument, zoom level and keyboard position are remembered between launches.
 
 4. EXTERNAL SERVICES
 None. The app works fully offline and makes no network requests. It uses no third-party SDKs, analytics, authentication, payment, or AI services. Sound is produced on-device with Apple's AVFoundation (AVAudioEngine / AVAudioUnitSampler).
@@ -28,4 +29,4 @@ None. The app works fully offline and makes no network requests. It uses no thir
 None. The app functions identically in all regions.
 
 6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
-The app does not operate in a regulated industry. The only third-party material is the piano sound samples "Upright Piano KW" by FreePats (https://freepats.zenvoid.org), released under the CC0 1.0 Universal public domain dedication (https://creativecommons.org/publicdomain/zero/1.0/), which permits commercial use without permission or attribution.
+The app does not operate in a regulated industry. The only third-party material is the instrument sound samples by FreePats (https://freepats.zenvoid.org): "Upright Piano KW", "FM Synthesized Piano #2" and "Drawbar Organ Emulation", all released under the CC0 1.0 Universal public domain dedication (https://creativecommons.org/publicdomain/zero/1.0/), which permits commercial use without permission or attribution.
