@@ -31,7 +31,8 @@ FEATURES
 • Glissando — slide a finger across the keys to play them in turn
 • Zoom — show anywhere from one to two octaves, so keys are as wide as you need
 • Shift — move the keyboard one white key at a time, from C1 all the way to C8
-• Remembers your zoom and position between launches
+• Metronome — 40 to 208 BPM in 2/4, 3/4 or 4/4, with an accented first beat
+• Remembers your zoom, position and tempo between launches
 • Works offline
 
 NO DISTRACTIONS

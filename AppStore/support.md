@@ -15,8 +15,10 @@ I usually reply within a few days.
 - **Glissando:** slide a finger across the keys to play them one after another.
 - **Zoom (magnifier):** **+** makes the keys bigger (fewer keys on screen), **−** shows more keys — from one to two octaves.
 - **Shift (↔):** **−** / **+** moves the keyboard one white key left or right, from C1 to C8.
+- **Metronome:** tap the metronome icon to start or stop it. Touch and hold it to choose 2/4, 3/4 or 4/4. Change the tempo with **−** / **+** next to it (40–208 BPM). The first beat of each bar sounds higher.
+- **Reset (↺):** returns zoom, position and metronome to their defaults.
 
-Your zoom and position are saved automatically.
+Your zoom, position and metronome settings are saved automatically.
 
 ## Frequently asked questions
 
