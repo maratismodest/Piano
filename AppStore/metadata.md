@@ -83,6 +83,16 @@ Required sizes (the app supports iPhone and iPad):
 | iPhone 6.9" | 2868 × 1320 | `Screenshots/iPhone-6.9-landscape-1.png` |
 | iPad 13" | 2752 × 2064 | `Screenshots/iPad-13-landscape-1.png` |
 
+## App Previews
+
+Recorded in the Simulator; the sound was rendered afterwards from the app's own
+SoundFonts in sync with the key presses. H.264 30 fps, AAC 48 kHz stereo.
+
+| Device | Size (landscape) | Length | File |
+|---|---|---|---|
+| iPhone 6.9" | 1920 × 886 | 29.7 s | `Previews/iPhone-6.9-landscape.mp4` |
+| iPad 13" | 1600 × 1200 | 28.8 s | `Previews/iPad-13-landscape.mp4` |
+
 ## Credits (not required)
 
 Instrument samples by FreePats (freepats.zenvoid.org), all under the
