@@ -41,7 +41,7 @@ No ads, no accounts, no in-app purchases, no tracking. Open the app and play.
 
 ## What's New in This Version (max 4000)
 
-Version 1.1.0
+Version 1.0.4
 
 • New instruments — besides the upright piano, play a classic 80s electric piano or a drawbar organ. Tap the keys icon at the top to switch.
 • Touch-sensitive keys — play softly near the top of a key and louder near its bottom edge, just like on a real piano.
